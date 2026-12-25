@@ -192,6 +192,7 @@
                                 <option value="snack">🍟 Snack</option>
                                 <option value="carne">🥩 Carne</option>
                                 <option value="pesce">🐟 Pesce</option>
+                                <option value="verdura">🥦 Verdura</option>
                                 <option value="dolci">🍰 Dolci</option>
                                 <option value="altro">🍕 Altro</option>
                             </select>
@@ -276,6 +277,7 @@
                     <button onclick="selectCategoryFilter('snack')" id="badge-snack" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 cursor-pointer transition-all">🍟 Snack</button>
                     <button onclick="selectCategoryFilter('carne')" id="badge-carne" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 cursor-pointer transition-all">🥩 Carne</button>
                     <button onclick="selectCategoryFilter('pesce')" id="badge-pesce" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 cursor-pointer transition-all">🐟 Pesce</button>
+                    <button onclick="selectCategoryFilter('verdura')" id="badge-verdura" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 cursor-pointer transition-all">🥦 Verdura</button>
                     <button onclick="selectCategoryFilter('dolci')" id="badge-dolci" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 cursor-pointer transition-all">🍰 Dolci</button>
                     <button onclick="selectCategoryFilter('altro')" id="badge-altro" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 cursor-pointer transition-all">🍕 Altro</button>
                 </div>
@@ -492,6 +494,7 @@
             snack: "🍟 SNACK",
             carne: "🥩 CARNE",
             pesce: "🐟 PESCE",
+            verdura: "🥦 VERDURA",
             dolci: "🍰 DOLCI",
             altro: "🍕 ALTRO"
         };
@@ -776,7 +779,7 @@
 
         function selectCategoryFilter(category) {
             selectedCategory = category;
-            ['all', 'snack', 'carne', 'pesce', 'dolci', 'altro'].forEach(cat => {
+            ['all', 'snack', 'carne', 'pesce', 'verdura', 'dolci', 'altro'].forEach(cat => {
                 const badge = document.getElementById(`badge-${cat}`);
                 if (badge) badge.classList.toggle('active-badge', cat === category);
             });
