@@ -1067,6 +1067,7 @@
             document.getElementById('dish-temp').value = dish.temp;
             document.getElementById('dish-time').value = dish.time;
             setShakeParam(dish.shake);
+            document.getElementById('dish-notes').value = dish.notes || "";
 
             const title = document.getElementById('form-title');
             title.innerText = "Modifica Piatto ✏️";
