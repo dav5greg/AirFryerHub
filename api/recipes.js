@@ -31,7 +31,7 @@ function validateRecipes(recipes) {
     typeof recipe.id === "string" &&
     typeof recipe.name === "string" &&
     typeof recipe.category === "string" &&
-    ["snack", "carne", "pesce", "dolci", "altro"].includes(recipe.category) &&
+    ["snack", "carne", "pesce", "verdura", "dolci", "altro"].includes(recipe.category) &&
     Number.isFinite(Number(recipe.temp)) &&
     Number.isFinite(Number(recipe.time)) &&
     typeof recipe.shake === "boolean"
