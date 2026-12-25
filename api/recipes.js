@@ -34,7 +34,8 @@ function validateRecipes(recipes) {
     ["snack", "carne", "pesce", "verdura", "dolci", "altro"].includes(recipe.category) &&
     Number.isFinite(Number(recipe.temp)) &&
     Number.isFinite(Number(recipe.time)) &&
-    typeof recipe.shake === "boolean"
+    typeof recipe.shake === "boolean" &&
+    (recipe.notes === undefined || typeof recipe.notes === "string")
   );
 }
 
