@@ -229,6 +229,11 @@
                         </div>
                     </div>
 
+                    <div class="space-y-2">
+                        <label for="dish-notes" class="block text-xs font-bold text-slate-400 uppercase tracking-widest">Note <span class="normal-case tracking-normal font-normal text-slate-500">(facoltative)</span></label>
+                        <textarea id="dish-notes" rows="3" placeholder="Es. Girare delicatamente, aggiungere spezie..." class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl focus:outline-none focus:border-orange-500 text-slate-100 placeholder-slate-600 transition-all resize-y"></textarea>
+                    </div>
+
                     <div class="flex gap-3 pt-4">
                         <button type="submit" class="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-slate-950 font-black py-4 px-4 rounded-xl transition transform active:scale-[0.98] shadow-lg shadow-orange-500/10 cursor-pointer uppercase text-xs tracking-wider">
                             Salva Ricetta
@@ -947,6 +952,34 @@
                         ${dish.shake ? `<span class="inline-flex items-center text-[9px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-400">🔄 METÀ</span>` : ''}
                     </div>
                 `;
+                const notesPanel = document.createElement('div');
+                notesPanel.hidden = true;
+                notesPanel.className = "mt-3 pt-3 border-t border-slate-800";
+                const notesLabel = document.createElement('p');
+                notesLabel.className = "text-[10px] font-bold uppercase tracking-widest text-amber-400 mb-1";
+                notesLabel.textContent = "Note";
+                const notesText = document.createElement('p');
+                notesText.className = "text-sm text-slate-300 whitespace-pre-wrap break-words";
+                notesText.textContent = dish.notes || "Nessuna nota.";
+                notesPanel.append(notesLabel, notesText);
+                card.appendChild(notesPanel);
+                card.tabIndex = 0;
+                card.setAttribute('aria-expanded', 'false');
+                card.setAttribute('aria-label', dish.name + ', mostra note');
+                const toggleNotes = () => {
+                    notesPanel.hidden = !notesPanel.hidden;
+                    card.setAttribute('aria-expanded', String(!notesPanel.hidden));
+                    card.setAttribute('aria-label', dish.name + (notesPanel.hidden ? ', mostra note' : ', nascondi note'));
+                };
+                card.addEventListener('click', event => {
+                    if (event.target.closest('button')) return;
+                    toggleNotes();
+                });
+                card.addEventListener('keydown', event => {
+                    if (event.target !== card || !['Enter', ' '].includes(event.key)) return;
+                    event.preventDefault();
+                    toggleNotes();
+                });
                 container.appendChild(card);
             });
 
@@ -964,12 +997,13 @@
             const temp = document.getElementById('dish-temp').value;
             const time = document.getElementById('dish-time').value;
             const shake = document.getElementById('dish-shake').value === "true";
+            const notes = document.getElementById('dish-notes').value;
 
             if (id) {
                 const index = allDishes.findIndex(d => d.id === id);
-                if (index !== -1) allDishes[index] = { id, name, category, temp, time, shake };
+                if (index !== -1) allDishes[index] = { id, name, category, temp, time, shake, notes };
             } else {
-                allDishes.push({ id: Date.now().toString(), name, category, temp, time, shake });
+                allDishes.push({ id: Date.now().toString(), name, category, temp, time, shake, notes });
             }
 
             const saved = await saveToCloud();
@@ -1014,6 +1048,7 @@
             document.getElementById('dish-temp').value = dish.temp;
             document.getElementById('dish-time').value = dish.time;
             setShakeParam(dish.shake);
+            document.getElementById('dish-notes').value = dish.notes || "";
 
             const title = document.getElementById('form-title');
             title.innerText = "Duplica Piatto 📄";
