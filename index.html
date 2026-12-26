@@ -295,13 +295,13 @@
                 <div class="flex items-stretch gap-2">
                     <button onclick="openAddForm()" class="flex-1 min-w-0 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-slate-950 font-black py-2.5 px-3 rounded-xl transition transform active:scale-[0.98] shadow-lg shadow-orange-500/10 cursor-pointer uppercase text-[11px] tracking-wider flex items-center justify-center gap-1.5">
                         <span class="text-lg leading-none">+</span>
-                        <span>Aggiungi ricetta</span>
+                        <span class="font-black text-[12px] tracking-wider uppercase whitespace-nowrap">Aggiungi ricetta</span>
                     </button>
 
                     <div class="flex-1 min-w-0 flex items-center justify-center gap-1.5 rounded-xl p-1.5 border-2 border-orange-500 bg-transparent">
                         <div class="relative flex-1 min-w-0 h-8 flex items-center justify-center">
                             <span class="absolute left-2 pointer-events-none text-white flex flex-col items-center justify-center gap-0.5"><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"></path></svg><svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
-                            <span class="text-[11px] font-black text-white pointer-events-none">Ordina</span>
+                            <span class="text-white pointer-events-none font-black text-[12px] tracking-wider uppercase whitespace-nowrap">Ordina</span>
                             <select aria-label="Ordina ricette per" id="sort-select" onchange="setSortField(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
                                 <option value="created">Creazione</option>
                                 <option value="name">Nome</option>
