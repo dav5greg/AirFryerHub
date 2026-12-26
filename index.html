@@ -443,37 +443,37 @@
         <!-- SEZIONE 4: CONVERSIONE DA FORNO TRADIZIONALE -->
         <section id="section-convert" class="hidden space-y-5">
             <!-- CALCOLATORE REAL-TIME -->
-            <div class="neo-glass p-6 rounded-3xl relative overflow-hidden">
+            <div class="neo-glass p-4 rounded-3xl relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-blue-500 to-indigo-400"></div>
                 
-                <div class="mb-5">
+                <div class="mb-3">
                     <h2 class="text-xs font-black text-blue-400 tracking-wide uppercase mb-1">🔄 Convertitore Forno ➔ Friggitrice</h2>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4 mb-5">
-                    <div class="space-y-2">
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div class="space-y-1.5">
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Gradi Forno Classico</label>
                         <div class="relative">
-                            <span class="absolute right-4 top-3 text-xs font-bold text-slate-600">°C</span>
-                            <input type="number" id="input-conv-temp" oninput="liveConvert()" placeholder="180" class="w-full pl-4 pr-10 py-3 bg-slate-950/80 border border-slate-800 rounded-xl focus:outline-none focus:border-blue-500 text-slate-100 placeholder-slate-700 font-bold text-sm transition-all">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600">°C</span>
+                            <input type="number" id="input-conv-temp" oninput="liveConvert()" placeholder="180" class="w-full pl-3 pr-9 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl focus:outline-none focus:border-blue-500 text-slate-100 placeholder-slate-700 font-bold text-sm transition-all">
                         </div>
                     </div>
-                    <div class="space-y-2">
+                    <div class="space-y-1.5">
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Minuti Forno Classico</label>
                         <div class="relative">
-                            <span class="absolute right-4 top-3 text-xs font-bold text-slate-600">MIN</span>
-                            <input type="number" id="input-conv-time" oninput="liveConvert()" placeholder="30" class="w-full pl-4 pr-11 py-3 bg-slate-950/80 border border-slate-800 rounded-xl focus:outline-none focus:border-blue-500 text-slate-100 placeholder-slate-700 font-bold text-sm transition-all">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600">MIN</span>
+                            <input type="number" id="input-conv-time" oninput="liveConvert()" placeholder="30" class="w-full pl-3 pr-10 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl focus:outline-none focus:border-blue-500 text-slate-100 placeholder-slate-700 font-bold text-sm transition-all">
                         </div>
                     </div>
                 </div>
 
                 <!-- OUTCOME DEL CALCOLATORE DINAMICO -->
-                <div id="conv-live-result" class="p-4 bg-blue-500/5 rounded-2xl border border-blue-500/10 grid grid-cols-2 gap-3 text-center">
-                    <div class="p-2.5 bg-slate-950/50 rounded-xl border border-slate-900">
+                <div id="conv-live-result" class="p-3 bg-blue-500/5 rounded-2xl border border-blue-500/10 grid grid-cols-2 gap-3 text-center">
+                    <div class="p-2 bg-slate-950/50 rounded-xl border border-slate-900">
                         <span class="block text-[9px] font-black text-slate-500 uppercase tracking-wider mb-0.5">GRADI AIR FRYER</span>
                         <span id="output-conv-temp" class="text-base font-black text-orange-400">--</span>
                     </div>
-                    <div class="p-2.5 bg-slate-950/50 rounded-xl border border-slate-900">
+                    <div class="p-2 bg-slate-950/50 rounded-xl border border-slate-900">
                         <span class="block text-[9px] font-black text-slate-500 uppercase tracking-wider mb-0.5">MINUTI AIR FRYER</span>
                         <span id="output-conv-time" class="text-base font-black text-amber-400">--</span>
                     </div>
