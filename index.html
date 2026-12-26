@@ -66,6 +66,22 @@
             color: #030712 !important;
             border-color: #f97316 !important;
         }
+    
+        /* Mockup: header comune e navigazione inferiore */
+        header.fixed {height:72px;background:#030b17!important;border-bottom:1px solid #142033;padding:0 16px}
+        header .app-brand {height:100%;display:flex;align-items:center;justify-content:center;gap:14px}
+        header .app-logo {width:48px;height:56px;flex:none}
+        header h1 {font-size:30px!important;line-height:1;font-weight:900;letter-spacing:-1.3px;background:none!important;color:#fff!important}
+        header h1 span {color:#ff941f}
+        nav.fixed {top:auto!important;bottom:0;left:50%;height:100px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#08111f!important;border-top:1px solid #29374a;z-index:60}
+        nav.fixed>div {height:100%;padding:0;gap:8px}
+        nav.fixed button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:20px!important;color:#f5f7fb!important;font-size:12px!important;font-weight:800;min-width:0;padding:5px 0!important;line-height:1.15}
+        nav.fixed button svg {width:32px;height:32px;flex:none;stroke-width:2.6}
+        nav.fixed button.active-tab {background:linear-gradient(180deg,#ff941f,#ef7900)!important;color:white!important;box-shadow:none}
+        nav.fixed button:not(.active-tab) {background:transparent!important;box-shadow:none}
+        main {padding-top:88px!important;padding-bottom:calc(116px + env(safe-area-inset-bottom))!important}
+        #regen-options .regen-section>div:first-child {font-size:42px!important;line-height:1.1;margin-bottom:8px}
+        @media(min-width:420px){nav.fixed button {font-size:14px!important}}
     </style>
 <!-- Air Fryer Hub: force GitHub Pages refresh after sort UI update -->
 </head>
@@ -73,11 +89,15 @@
 
     <!-- BARRA 1: Titolo App (Bloccata in alto) -->
     <header class="fixed top-0 left-1/2 -translate-x-1/2 z-50 w-full max-w-xl mx-auto px-4 pt-1 pb-1">
-        <div class="p-3 flex items-center justify-center gap-2">
-            <span class="text-2xl">🍟</span>
-            <h1 class="text-xl font-black tracking-tight bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">
-                Air Fryer Hub
-            </h1>
+        <div class="app-brand">
+            <svg class="app-logo" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+                <path d="M13 3Q9 3 8 8L2 40Q0 51 10 54Q24 58 38 54Q48 51 46 40L40 8Q39 3 35 3Z" fill="#ff941f"/>
+                <path d="M4 20H44" stroke="#9b470b" stroke-width="2"/>
+                <circle cx="24" cy="12" r="3" stroke="#42240d" stroke-width="2"/>
+                <rect x="21" y="27" width="6" height="17" rx="3" stroke="#42240d" stroke-width="2.5"/>
+                <path d="M13 5H35" stroke="#ffb14f" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h1>AirFryer<span>Hub</span></h1>
         </div>
     </header>
 
@@ -85,13 +105,16 @@
     <nav class="fixed top-[58px] left-1/2 -translate-x-1/2 z-40 w-full max-w-xl mx-auto px-4 pb-2">
         <div class="p-1.5 flex gap-1 w-full">
             <button onclick="switchTab('list')" id="tab-list-btn" class="active-tab flex-1 text-xs font-black py-3 rounded-xl transition-all duration-300 cursor-pointer text-center truncate">
-                📋 LISTA
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                <span>LIST</span>
             </button>
             <button onclick="switchTab('regen')" id="tab-regen-btn" class="flex-1 text-xs font-black py-3 rounded-xl text-slate-400 hover:text-slate-200 transition-all duration-300 cursor-pointer text-center truncate">
-                ✨ RIGENERA
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0 0V4m0 5h5M4 13a8 8 0 0 0 14 5l3-3m0 0v5m0-5h-5"/></svg>
+                <span>RIGENERA</span>
             </button>
             <button onclick="switchTab('convert')" id="tab-convert-btn" class="flex-1 text-xs font-black py-3 rounded-xl text-slate-400 hover:text-slate-200 transition-all duration-300 cursor-pointer text-center truncate">
-                🔄 CONVERTI
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16m0 0-4-4m4 4-4 4M20 16H4m0 0 4-4m-4 4 4 4"/></svg>
+                <span>CONVERTI</span>
             </button>
         </div>
     </nav>
