@@ -94,6 +94,12 @@
         nav.fixed button svg {width:21px;height:21px}
         main {padding-top:64px!important;padding-bottom:calc(83px + env(safe-area-inset-bottom))!important}
         @media(min-width:420px){nav.fixed button {font-size:10px!important}}
+    
+        /* Rigenera: icona a sinistra e testo a destra, come nel mockup */
+        #regen-options .regen-section {display:flex;align-items:center;gap:12px;min-height:76px}
+        #regen-options .regen-section>div:first-child {font-size:34px!important;line-height:1.1;margin-bottom:0;flex:0 0 42px;text-align:center}
+        #regen-options .regen-section .regen-section-title {font-size:14px;line-height:1.2;flex:1;min-width:0}
+        @media(min-width:420px){#regen-options .regen-section .regen-section-title {font-size:16px}}
     </style>
 <!-- Air Fryer Hub: force GitHub Pages refresh after sort UI update -->
 </head>
