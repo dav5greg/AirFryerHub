@@ -100,6 +100,12 @@
         #regen-options .regen-section>div:first-child {font-size:34px!important;line-height:1.1;margin-bottom:0;flex:0 0 42px;text-align:center}
         #regen-options .regen-section .regen-section-title {font-size:14px;line-height:1.2;flex:1;min-width:0}
         @media(min-width:420px){#regen-options .regen-section .regen-section-title {font-size:16px}}
+    
+        /* Card Lista: profilo arancione su entrambi i lati, azioni più leggibili */
+        .dish-list-card {border-left:3px solid #fb923c;border-right:3px solid #fb923c}
+        .dish-list-card:hover {border-left-color:#fb923c;border-right-color:#fb923c}
+        .dish-list-card button {background-color:#334155;border-color:#475569}
+        .dish-list-card button:hover {background-color:#475569}
     </style>
 <!-- Air Fryer Hub: force GitHub Pages refresh after sort UI update -->
 </head>
@@ -970,7 +976,7 @@
                 const catLabel = categoryLabels[dish.category] || "🍕 ALTRO";
                 const card = document.createElement('div');
                 card.id = `dish-card-${dish.id}`;
-                card.className = "neo-glass p-3 rounded-2xl transition-all duration-300 hover:border-slate-700/60";
+                card.className = "dish-list-card neo-glass p-3 rounded-2xl transition-all duration-300 hover:border-slate-700/60";
                 
                 card.innerHTML = `
                     <div class="flex items-center gap-2 min-w-0">
